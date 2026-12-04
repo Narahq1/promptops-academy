@@ -129,10 +129,10 @@
               : null;
 
           const promptContent =
-            prompt.content ??
-            linkedVersion?.text ??
-            prompt.version?.text ??
-            prompt.prompt ??
+            prompt.content ||
+            linkedVersion?.text ||
+            prompt.version?.text ||
+            prompt.prompt ||
             "";
           return promptContent && normalize(promptContent) === normalizedCandidateContent;
         });
