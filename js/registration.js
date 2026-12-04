@@ -135,15 +135,14 @@
           ? versionsById.get(String(prompt.currentVersionId))
           : null;
         const resolvedText =
-          activeVersion?.text ??
-          prompt.content ??
-          prompt.version?.text ??
-          prompt.prompt ??
+          activeVersion?.text ||
+          prompt.content ||
+          prompt.version?.text ||
+          prompt.prompt ||
           '';
-        return {
-          ...prompt,
-          content: resolvedText
-        };
+        return resolvedText
+          ? { ...prompt, content: resolvedText }
+          : prompt;
       });
       
       const validationResult = validator.validatePrompt(candidate, hydratedPrompts, {
