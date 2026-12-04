@@ -199,3 +199,30 @@ test('regressão: bloqueia texto igual ao de OP-01 (currentVersionId) mesmo com 
   assert.deepEqual(camposComErro(resultado), ['content']);
   assert.equal(resultado.errors[0].message, 'Já existe um prompt cadastrado com este texto de prompt.');
 });
+
+test('regressão: bloqueia texto igual ao de prompt recém-cadastrado (version.text) mesmo com título novo', () => {
+  const recemCadastrado = [
+    {
+      id: 'prompt-123',
+      title: 'Primeiro Prompt Cadastrado',
+      categoryId: 'operacoes',
+      subcategoryId: 'diagnostico_operacional',
+      currentVersionId: 'version-123',
+      version: {
+        id: 'version-123',
+        promptId: 'prompt-123',
+        number: 1,
+        text: PROMPT_80
+      }
+    }
+  ];
+
+  const resultado = validatePrompt(
+    valido({ title: 'Segundo Prompt Com Título Diferente', content: PROMPT_80 }),
+    recemCadastrado
+  );
+
+  assert.equal(resultado.valid, false);
+  assert.deepEqual(camposComErro(resultado), ['content']);
+  assert.equal(resultado.errors[0].message, 'Já existe um prompt cadastrado com este texto de prompt.');
+});
